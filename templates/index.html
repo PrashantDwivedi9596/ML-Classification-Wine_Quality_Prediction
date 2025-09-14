@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wine Quality Predictor</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #3d92c3, #9246de);
+        color: #333;
+      }
+
+      .container {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: baseline;
+      }
+      .sub-container {
+        margin: 0 20px;
+      }
+
+      .form-container {
+        width: 100%;
+        max-width: 520px;
+        background: #fff;
+        padding: 30px 25px;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        animation: fadeIn 0.8s ease;
+      }
+
+      .form-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 1.8rem;
+        color: #444;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #444;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        transition: 0.3s ease;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 6px rgba(102, 126, 234, 0.5);
+      }
+
+      input[type='submit'] {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      input[type='submit']:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.5);
+      }
+
+      .result {
+        font-size: 1.3rem;
+        color: #4caf50;
+        text-align: center;
+        margin-top: 20px;
+        font-weight: 600;
+      }
+
+      .error {
+        font-size: 1.1rem;
+        color: #e63946;
+        text-align: center;
+        margin-top: 20px;
+        font-weight: 600;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>🍷🍾 Wine Quality Predictor</h2>
+      <form id="wineForm" action="/predict" method="post">
+        <!-- Same inputs as before -->
+        <div class="container">
+          <div class="sub-container sc-1">
+            <label for="Fixed_Acidity">Fixed Acidity</label>
+            <input
+              type="number"
+              id="Fixed_Acidity"
+              name="fixed acidity"
+              step="0.000001"
+              placeholder="e.g. 7.123456"
+              required
+            />
+
+            <label for="Volatile_Acidity">Volatile Acidity</label>
+            <input
+              type="number"
+              id="Volatile_Acidity"
+              name="volatile acidity"
+              step="0.000001"
+              placeholder="e.g. 0.321000"
+              required
+            />
+
+            <label for="citric acid">Citric Acid</label>
+            <input
+              type="number"
+              id="Citric_Acid"
+              name="citric acid"
+              step="0.000001"
+              placeholder="e.g. 0.456789"
+              required
+            />
+
+            <label for="Residual_Sugar">Residual Sugar</label>
+            <input
+              type="number"
+              id="Residual_Sugar"
+              name="residual sugar"
+              step="0.000001"
+              placeholder="e.g. 5.000001"
+              required
+            />
+
+            <label for="Chlorides">Chlorides</label>
+            <input
+              type="number"
+              id="Chlorides"
+              name="chlorides"
+              step="0.000001"
+              placeholder="e.g. 0.076543"
+              required
+            />
+
+            <label for="Free_Sulfur_Dioxide">Free Sulfur Dioxide</label>
+            <input
+              type="number"
+              id="Free_Sulfur_Dioxide"
+              name="	free sulfur dioxide"
+              step="0.000001"
+              placeholder="e.g. 12.000120"
+              required
+            />
+          </div>
+
+          <div class="sub-container sc-2">
+            <label for="Total_Sulfur_Dioxide">Total Sulfur Dioxide</label>
+            <input
+              type="number"
+              id="Total_Sulfur_Dioxide"
+              name="total sulfur dioxide"
+              step="0.000001"
+              placeholder="e.g. 100.000001"
+              required
+            />
+
+            <label for="Density">Density</label>
+            <input
+              type="number"
+              id="Density"
+              name="density"
+              step="0.000001"
+              placeholder="e.g. 0.998123"
+              required
+            />
+
+            <label for="pH">pH</label>
+            <input
+              type="number"
+              id="pH"
+              name="pH"
+              step="0.000001"
+              placeholder="e.g. 3.456789"
+              required
+            />
+
+            <label for="Sulphates">Sulphates</label>
+            <input
+              type="number"
+              id="Sulphates"
+              name="sulphates"
+              step="0.000001"
+              placeholder="e.g. 0.678901"
+              required
+            />
+
+            <label for="Alcohol">Alcohol</label>
+            <input
+              type="number"
+              id="Alcohol"
+              name="alcohol"
+              step="0.000001"
+              placeholder="e.g. 12.345678"
+              required
+            />
+          </div>
+        </div>
+
+        <input type="submit" value="Predict" />
+      </form>
+
+      {% if prediction_text %}
+      <div class="result">{{ prediction_text|safe }}</div>
+      {% endif %} {% if error %}
+      <div class="result" style="color: red; font-weight: bold">{{error}}</div>
+      {% endif %}
+    </div>
+
+    <script>
+      const form = document.getElementById('wineForm')
+      const inputs = form.querySelectorAll("input[type='number']")
+      const submitBtn = form.querySelector("input[type='submit']")
+
+      // Handle Enter key for navigation
+      inputs.forEach((input, index) => {
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault()
+
+            if (!this.value.trim()) {
+              this.focus()
+              return
+            }
+
+            if (index < inputs.length - 1) {
+              inputs[index + 1].focus()
+            } else {
+              let firstEmpty = Array.from(inputs).find(
+                (inp) => !inp.value.trim()
+              )
+              if (firstEmpty) {
+                firstEmpty.focus()
+                alert('⚠ Please fill all fields before predicting!')
+              } else {
+                form.submit()
+              }
+            }
+          }
+        })
+      })
+
+      // Validate before submission
+      form.addEventListener('submit', (e) => {
+        for (let input of inputs) {
+          if (!input.value.trim()) {
+            e.preventDefault()
+            input.focus()
+            alert('⚠ Please fill all fields before predicting!')
+            return
+          }
+        }
+      })
+    </script>
+  </body>
+</html>
